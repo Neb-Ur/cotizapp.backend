@@ -3,3 +3,29 @@
 *.iml
 .DS_Store
 /data/bootstrap-users.json
+
+# Local env and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Spring Boot / Java runtime artifacts
+*.log
+/logs/
+/log/
+hs_err_pid*
+replay_pid*
+
+# IDEs
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+.sts4-cache/
+
+# OS / editor temp files
+Thumbs.db
+*.swp
+*.swo
