@@ -21,49 +21,58 @@ if (!firebaseApiKey) {
   throw new Error('FIREBASE_WEB_API_KEY no esta definido en ../backend-java/.env');
 }
 
+const demoPassword = '123456';
+
+const ferreteriaUsers = Array.from({ length: 20 }, (_, index) => {
+  const number = String(index + 1).padStart(2, '0');
+  const communes = ['Santiago','Maipu','La Florida','Nunoa','Providencia','Las Condes','Penalolen','Puente Alto','San Miguel','La Cisterna','Quilicura','Huechuraba','Recoleta','Independencia','Pudahuel','Cerrillos','Estacion Central','Macul','La Reina','San Bernardo'];
+  const comuna = communes[index];
+  return {
+    key: 'ferreteria' + number,
+    rol: 'ferreteria',
+    nombre: 'Ferreteria Demo ' + comuna,
+    correo: 'ferreteria' + number + '@demo.cl',
+    password: demoPassword,
+    telefono: '+56900000000',
+    ciudad: 'Santiago',
+    comuna,
+    direccion: comuna,
+    planSuscripcion: 'demo',
+    estadoCuenta: 'activo',
+    nombreComercial: 'Ferreteria Demo ' + comuna,
+    rut: '',
+    estadoFerreteria: 'activo'
+  };
+});
+
 const users = [
   {
     key: 'admin',
     rol: 'admin',
-    nombre: 'Ruben Andres Admin',
-    correo: 'rubenandres462@gmail.com',
-    password: env.BOOTSTRAP_ADMIN_PASSWORD || 'Admin123!',
-    telefono: '+56911111111',
+    nombre: 'Admin Demo CotizApp',
+    correo: 'admin@demo.cl',
+    password: demoPassword,
+    telefono: '+56900000000',
     ciudad: 'Santiago',
     comuna: 'Santiago',
-    direccion: 'Av. Admin 462',
-    planSuscripcion: 'premium',
+    direccion: 'Santiago',
+    planSuscripcion: 'demo',
     estadoCuenta: 'activo'
   },
   {
-    key: 'usuario',
+    key: 'maestro',
     rol: 'maestro',
-    nombre: 'Usuario Maestro',
-    correo: 'usuario@gmail.com',
-    password: env.BOOTSTRAP_USUARIO_PASSWORD || 'Usuario123!',
-    telefono: '+56922222222',
+    nombre: 'Maestro Demo',
+    correo: 'maestro@demo.cl',
+    password: demoPassword,
+    telefono: '+56900000000',
     ciudad: 'Santiago',
-    comuna: 'Providencia',
-    direccion: 'Av. Usuario 123',
-    planSuscripcion: 'pro',
+    comuna: 'Santiago',
+    direccion: 'Santiago',
+    planSuscripcion: 'demo',
     estadoCuenta: 'activo'
   },
-  {
-    key: 'ferreteria',
-    rol: 'ferreteria',
-    nombre: 'Ferreteria Usuario',
-    correo: 'ferreterua@gmail.com',
-    password: env.BOOTSTRAP_FERRETERIA_PASSWORD || 'Ferreteria123!',
-    telefono: '+56933333333',
-    ciudad: 'Santiago',
-    comuna: 'Pudahuel',
-    direccion: 'Av. Ferreteria 456',
-    planSuscripcion: 'pro',
-    estadoCuenta: 'activo',
-    nombreComercial: 'Ferreterua SPA',
-    rut: '76.123.456-7',
-    estadoFerreteria: 'activo'
-  }
+  ...ferreteriaUsers
 ];
 
 const selectedUsers = requestedKeys.size === 0
